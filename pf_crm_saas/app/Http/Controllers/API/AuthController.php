@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Traits\ApiResponse;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    use ApiResponse;
+
     public function register(Request $request)
 {
     $request->validate([
@@ -57,10 +60,14 @@ public function logout(Request $request)
 
 
 
-public function me(Request $request)
-{
-    return response()->json($request->user());
-}
+    // public function me(Request $request)
+    // {
+    //     return response()->json($request->user());
+    // }
+    public function me(Request $request)
+        {
+            return $this->success($request->user(), 'User profile');
+        }
 
 
 }
