@@ -19,5 +19,21 @@ class Customer extends Model
     public function company() {
         return $this->belongsTo(Company::class);
     }
+    public function notes() {
+    return $this->hasMany(CustomerNote::class);
+}
+
+public function tags() {
+    return $this->belongsToMany(Tag::class,'customer_tag');
+}
+
+public function attachments() {
+    return $this->hasMany(CustomerAttachment::class);
+}
+
+public function timelines() {
+    return $this->hasMany(CustomerTimeline::class);
+}
+
 }
 
